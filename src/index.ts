@@ -147,16 +147,17 @@ Notes:
  * @returns Fully populated ServerAdapterModule object.
  */
 export function createServerAdapter(): ServerAdapterModule {
+  const modelDiscovery = createModelDiscovery(inheritModel);
   return {
     type,
     execute,
     testEnvironment,
     models,
-    getConfigSchema: createConfigSchemaProvider(),
+    getConfigSchema: createConfigSchemaProvider(modelDiscovery.listModels),
     supportsLocalAgentJwt: true,
     supportsInstructionsBundle: true,
     instructionsPathKey: "instructionsFilePath",
     agentConfigurationDoc,
-    ...createModelDiscovery(inheritModel),
+    ...modelDiscovery,
   };
 }
